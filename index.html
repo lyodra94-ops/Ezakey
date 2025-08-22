@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dari Key Buat Eza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffd6eb, #ffe6f2);
+      font-family: 'Dancing Script', cursive;
+      text-align: center;
+      color: #333;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #d63384;
+      margin-top: 40px;
+      font-size: 40px;
+    }
+
+    p {
+      margin: 10px 0 30px;
+      font-size: 20px;
+      color: #5a2d43;
+    }
+
+    .flower {
+      width: 150px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: 0;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 10px rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: rise 8s linear infinite;
+    }
+
+    .bubble img {
+      width: 30px;
+      pointer-events: none;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.8); opacity: 0.6; }
+    }
+
+    .pop {
+      animation: pop 0.3s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .fallen-flower {
+      position: absolute;
+      width: 40px;
+      pointer-events: none;
+      animation: fallDown 6s linear forwards; /* durasi jatuh perlahan */
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 1; } /* tetap terlihat sampai bawah */
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 18px;
+      color: #b33c6c;
+    }
+
+    footer::before {
+      content: "❤";
+      margin-right: 5px;
+      color: #ff4d88;
+    }
+    footer::after {
+      content: "❤";
+      margin-left: 5px;
+      color: #ff4d88;
+    }
+  </style>
+</head>
+<body>
+  <h1>Buat Eza &lt;3</h1>
+  <p>Aku punya bunga buat kamu, ambik yaa ^^</p>
+  <img src="Bunga.png" alt="Bunga Mawar" class="flower">
+  <p>Aku ga bisa buat kata-kata romantis deng, jadi aku buat seadanya aja yaa hehe, lopyuuu eza ♡♡♡</p>
+
+  <footer>dari aku, khusus buat kamu</footer>
+
+  <script>
+    function createBubble() {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+
+      const size = Math.random() * 50 + 30;
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * 90 + "vw";
+
+      const flower = document.createElement("img");
+      flower.src = "Bunga.png";
+      bubble.appendChild(flower);
+
+      document.body.appendChild(bubble);
+
+      bubble.addEventListener("click", () => {
+        bubble.classList.add("pop");
+
+        // suara pop tiap klik
+        const sound = new Audio('pop.mp3');
+        sound.play();
+
+        // bunga jatuh perlahan dari posisi bubble
+        const fallen = document.createElement("img");
+        fallen.src = "Bunga.png";
+        fallen.classList.add("fallen-flower");
+
+        const fallSize = Math.random() * 40 + 20;
+        fallen.style.width = fallSize + "px";
+        fallen.style.height = fallSize + "px";
+        fallen.style.left = bubble.style.left;
+        fallen.style.top = bubble.getBoundingClientRect().top + "px";
+
+        document.body.appendChild(fallen);
+
+        // hapus bubble setelah animasi pop
+        setTimeout(() => {
+          bubble.remove();
+        }, 300);
+      });
+
+      setTimeout(() => {
+        bubble.remove();
+      }, 8000);
+    }
+
+    setInterval(createBubble, 700);
+  </script>
+</body>
+</html>
+      

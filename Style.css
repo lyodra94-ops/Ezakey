@@ -1,0 +1,54 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffe6f0;
+  text-align: center;
+  padding: 50px;
+  color: #333;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff0f5;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #e75480;
+}
+
+p {
+  font-size: 18px;
+}
+
+.rose {
+  margin: 40px auto;
+  width: 100px;
+  height: 100px;
+  background: pink;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 30px pink;
+}
+
+.rose::before, .rose::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: pink;
+  border-radius: 50%;
+  box-shadow: 0 0 30px pink;
+}
+
+.rose::before {
+  top: -20px;
+  left: 20px;
+}
+
+.rose::after {
+  top: 20px;
+  right: 20px;
+}
